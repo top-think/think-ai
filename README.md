@@ -87,4 +87,29 @@ $result = $client->decision()->evaluate([
 // $result['answers']['department']['choice'] => 'billing'
 ```
 
+### 插件
+```php
+use think\ai\Client;
+
+$client = new Client('YOUR_TOKEN');
+
+// 获取已启用的插件及工具
+$plugins = $client->plugin()->list();
+
+// 直接调用插件工具
+$result = $client->plugin()->call([
+    'plugin' => '插件名称或Hashids',
+    'tool' => '工具名称',
+    'arguments' => [
+        // 工具参数
+    ],
+    'credentials' => [
+        // 用户凭证，不需要时可省略
+    ],
+]);
+
+// $result['usage']、$result['content']、$result['response']
+// 插件返回错误时 $result['error'] 为 true
+```
+
 ...其他用法类似

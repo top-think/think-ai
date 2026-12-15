@@ -12,4 +12,11 @@ class Plugin extends Api
             'query' => $params,
         ]);
     }
+
+    public function call($params)
+    {
+        return $this->request('POST', 'plugin/call', [
+            'json' => $params,
+        ]);
+    }
 }
